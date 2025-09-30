@@ -3,7 +3,10 @@ package alfa_agropecuaria;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
-
+import alfa_agropecuaria.controller.ContaController;
+import alfa_agropecuaria.model.Conta;
+import alfa_agropecuaria.model.ContaCliente;
+import alfa_agropecuaria.model.ContaFornecedor;
 import alfa_agropecuaria.util.Cores;
 
 public class Menu {
@@ -14,7 +17,7 @@ public class Menu {
 	// como private static final (Final significa que ele
 	// não será modificado, assim como quando criamos
 	// constante)
-//	private static final ContaController contaController = new ContaController();
+	private static final ContaController contaController = new ContaController();
 
 	// Instanciamos um objeto do tipo conta controller e a partir disso temos
 	// acessos a todos os métodos que existem em ContaController
@@ -98,16 +101,17 @@ public class Menu {
 			System.out.println("                                                     ");
 			System.out.println("*****************************************************");
 			System.out.println("                                                     ");
-			System.out.println("            1 - Criar Conta                          ");
-			System.out.println("            2 - Listar todas as Contas               ");
-			System.out.println("            3 - Buscar Conta por Numero              ");
-			System.out.println("            4 - Atualizar Dados da Conta             ");
-			System.out.println("            5 - Apagar Conta                         ");
-			System.out.println("            6 - Inserir Produto na Lista de Compras  ");
-			System.out.println("            7 - Inserir Produto no Catálogo          ");
-			System.out.println("            8 - Acessar Lista de Produtos no Catálogo");
-			System.out.println("            9 - Procurar pelo Nome do Produto        ");
-			System.out.println("            0 - Sair                                 ");
+			System.out.println("        1 - Criar Conta                              ");
+			System.out.println("        2 - Listar todas as Contas Existentes        ");
+			System.out.println("        3 - Listar todas as Contas Cliente           ");
+			System.out.println("        4 - Listar todas as Contas Fornecedores      ");
+			System.out.println("        5 - Buscar Conta por Numero                  ");
+			System.out.println("        6 - Buscar Conta por Titular                 ");
+			System.out.println("        7 - Apagar Conta                             ");
+			System.out.println("        8 - Inserir Produto na Lista de Compras      ");
+			System.out.println("        9 - Inserir Produto no Catálogo              ");
+			System.out.println("        10- Acessar Lista de Produtos no Catálogo    "); //ListarTODOSPRODUTOS
+			System.out.println("        0 - Sair                                     ");
 			System.out.println("                                                     ");
 			System.out.println("*****************************************************");
 			System.out.println("Entre com a opção desejada:                          ");
@@ -159,47 +163,53 @@ public class Menu {
 			switch (opcao) {
 			case 1:
 				System.out.println(Cores.TEXT_WHITE + "Criar Conta\n\n");
-				//cadastrarConta();
+				cadastrarConta();
 				keyPress();
 				break;
 			case 2:
 				System.out.println(Cores.TEXT_WHITE + "Listar todas as Contas\n\n");
-				//listarContas();
+				listarContas();
 				keyPress();
 				break;
 			case 3:
-				System.out.println(Cores.TEXT_WHITE + "Consultar dados da Conta - por número\n\n");
-				//procurarContaPorNumero();
+				System.out.println(Cores.TEXT_WHITE + "Listar todas as Contas dos Clientes\n\n");
+				listarContasClientes();
 				keyPress();
 				break;
 			case 4:
-				System.out.println(Cores.TEXT_WHITE + "Atualizar dados da Conta\n\n");
-				//atualizarConta();
+				System.out.println(Cores.TEXT_WHITE + "Listar todas as Contas dos Fornecedores\n\n");
+				listarContasFornecedores();
+				
 				keyPress();
 				break;
 			case 5:
-				System.out.println(Cores.TEXT_WHITE + "Apagar a Conta\n\n");
-				//deletarConta();
+				System.out.println(Cores.TEXT_WHITE + "Procurar pelo Número da Conta\n\n");
+				procurarContaPorNumero();
 				keyPress();
 				break;
 			case 6:
-				System.out.println(Cores.TEXT_WHITE + "Saque\n\n");
-				//sacar();
+				System.out.println(Cores.TEXT_WHITE + "Procurar pelo Títular da Conta\n\n");
+				procurarPorTitular();
 				keyPress();
 				break;
 			case 7:
-				System.out.println(Cores.TEXT_WHITE + "Depósito\n\n");
-				//depositar();
+				System.out.println(Cores.TEXT_WHITE + "Apagar a Conta\n\n");
+				deletarConta();
 				keyPress();
 				break;
 			case 8:
-				System.out.println(Cores.TEXT_WHITE + "Transferência entre Contas\n\n");
-				//transferir();
+				System.out.println(Cores.TEXT_WHITE + "Inserir Produto na Lista de Compras\n\n");
+				
 				keyPress();
 				break;
 			case 9:
-				System.out.println(Cores.TEXT_WHITE + "Procurar pelo Títular da Conta\n\n");
-				//procurarPorTitular();
+				System.out.println(Cores.TEXT_WHITE + "Inserir Produto no Catálogo\n\n");
+				inserirNoCatalogo();
+				keyPress();
+				break;	
+			case 10:
+				System.out.println(Cores.TEXT_WHITE + "Acessar Lista de Produtos no Catálogo\n\n");
+				
 				keyPress();
 				break;	
 			default:
@@ -238,42 +248,49 @@ public class Menu {
 	// ContaController
 	private static void listarContas() {
 		contaController.listarTodas();
-	}
+	} */
 
 	// Agora vamos adicionar o método para cadastro
 	private static void cadastrarConta() {
-		System.out.print("Digite o número da Agência: ");
-		int agencia = leia.nextInt();
-
 		System.out.print("Digite o nome do Titular: ");
-		leia.skip("\\R");
+		//leia.skip("\\R");
 		String titular = leia.nextLine();
-
-		System.out.print("Digite o Tipo da conta (1 - CC | 2 - CP ): ");
+		
+		System.out.print("Digite o Tipo da conta (1 - CC | 2 - CF ): ");
 		int tipo = leia.nextInt();
-
-		System.out.print("Digite o Saldo inicial: ");
-		float saldo = leia.nextFloat();
 
 		switch (tipo) {
 		case 1 -> {
-			System.out.print("Digite o Limite inicial: ");
-			float limite = leia.nextFloat();
+			System.out.println("Formato CPF (11 Dígitos) : xxxxxxxxxxx");
+			System.out.print("Digite o CPF: ");
+			String cpf = leia.nextLine();
 			leia.nextLine();
-			contaController
-					.cadastrar(new ContaCorrente(contaController.gerarNumero(), agencia, tipo, titular, saldo, limite));
+			contaController.cadastrarClientes(new ContaCliente(contaController.gerarNumero(), tipo, titular, cpf));
 		}
 		case 2 -> {
-			System.out.print("Digite o Aniversário da conta: ");
-			int aniversario = leia.nextInt();
-			leia.nextLine();
-			contaController.cadastrar(
-					new ContaPoupanca(contaController.gerarNumero(), agencia, tipo, titular, saldo, aniversario));
+			System.out.println("Formato CNPJ (14 Dígitos) : xxxxxxxxxxxxxx");
+			System.out.print("Digite o CNPJ: ");
+			String cnpj = leia.nextLine();
+			//leia.nextLine();
+			
+			contaController.cadastrarFornecedores(new ContaFornecedor(contaController.gerarNumero(), tipo, titular, cnpj));
 		}
 		default -> System.out.println(Cores.TEXT_RED + "Tipo de conta inválido!" + Cores.TEXT_RESET);
 		}
 	}
 
+	private static void listarContas() {
+		contaController.listarTodas();
+	}
+	
+	private static void listarContasClientes() {
+		contaController.listarTodosClientes();
+	}
+	
+	private static void listarContasFornecedores() {
+		contaController.listarTodosFornecedores();
+	}
+	
 	private static void procurarContaPorNumero() {
 
 		System.out.print("Digite o número da conta: ");
@@ -308,65 +325,44 @@ public class Menu {
 
 	}
 	
-	private static void atualizarConta() {
+	private static void inserirNoCatalogo() {
 		System.out.print("Digite o número da conta: ");
 		int numero = leia.nextInt();
+		String produto;
+		float preco;
 		leia.nextLine();
 
 		Conta conta = contaController.buscarNaCollection(numero);
-
+		
 		if (conta != null) {
-			int agencia = conta.getAgencia();
-			String titular = conta.getTitular();
-			int tipo = conta.getTipo();
-			float saldo = conta.getSaldo();
-			
-			
-			System.out.printf("Agência atual: %d\nNova Agência (Pressione ENTER para manter o valor atual): ", agencia);
-			String entrada = leia.nextLine();
-			agencia = entrada.isEmpty() ? agencia : Integer.parseInt(entrada);
-			//If ternário (quando temos só duas condições. Antes da "?" é a condição, o que está depois é o que eu quero que faça
-			//Aqui estamos convertendo porque a ideia é não precisar criar uma variável para cada caso! :)
-			
-			System.out.printf("Titular atual: %s\nNovo Títular (Pressione ENTER para manter o nome atual):", titular);
-			entrada = leia.nextLine();
-			titular = entrada.isEmpty() ? titular : entrada;
-			
-
-			System.out.printf("Saldo atual: %.2f\nNovo Saldo (Pressione ENTER para manter o valor atual):", saldo);
-			entrada = leia.nextLine();
-			saldo = entrada.isEmpty() ? saldo : Float.parseFloat(entrada);
-			
-			
-			switch (tipo) {
-			case 1 -> {
-				//Casting: Converter um objeto para outro tipo de objeto (Conta -> Conta Corrente)
-				//Transforma Conta em Conta corrente
-				//Colocanco só conta.get não conseguimos encontrar o Get Limite
-				float limite = ((ContaCorrente) conta).getLimite();
+			if (conta.getTipo() == 2) {
+				System.out.print("\nDigite o produto a ser adicionado ao Catálogo: ");
+				produto = leia.nextLine();
+				System.out.print("\nDigite o preço unitário deste item: ");
+				preco = leia.nextFloat();
 				
-				System.out.printf("Limite atual: %.2f\nNovo Limite (Pressione ENTER para manter o valor atual): ", limite);
-				entrada = leia.nextLine();
-				limite = entrada.isEmpty() ? limite : Float.parseFloat(entrada);
-				contaController.atualizar(new ContaCorrente(numero, agencia, tipo, titular, saldo, limite));
-			}
-			case 2 -> {
-				int aniversario = ((ContaPoupanca) conta).getAniversario();
+				System.out.print("\nDeseja adicionar o item %s de preço unitário R$%.2f ao Catálogo? (S | N): ");
+				String confirmacao = leia.nextLine();
 				
-				System.out.printf("Aniversário atual da conta: %d\nNovo Aniversário da conta (Pressione ENTER para manter o valor atual): ", aniversario);
-				entrada = leia.nextLine();
-				aniversario = entrada.isEmpty() ? aniversario : Integer.parseInt(entrada);
-				contaController.atualizar(new ContaPoupanca(numero, agencia, tipo, titular, saldo, aniversario));
+				if (confirmacao.equalsIgnoreCase("S")) {
+				contaController.inserirNoCatalogo(numero, produto , preco);
+				} else {
+				System.out.println("\nOperação cancelada!");
+				}
+				
+			} else {
+				System.out.print("\nClientes não possuem autorização para inserir Produtos no Catálogo!\n");
 			}
-			default -> System.out.println(Cores.TEXT_RED + "Tipo de conta inválido!" + Cores.TEXT_RESET);
-			}
+			
+			
+			
 			
 		} else {
 			System.out.printf("\nA conta número %d não foi encontrada!%n", numero);
 		}
 
 	}
-	
+	/*	
 	private static void sacar () {
 
 		System.out.print("Digite o número da conta: ");
@@ -407,7 +403,7 @@ public class Menu {
 		leia.nextLine();
 		
 		contaController.transferir(numeroOrigem, numeroDestino, valor);
-	}
+	}*/
 	
 	private static void procurarPorTitular () {
 		System.out.print("Digite o nome do títular da conta: ");
@@ -416,5 +412,5 @@ public class Menu {
 
 		contaController.listarPorTitular(titular);
 		
-	}*/
+	}
 }

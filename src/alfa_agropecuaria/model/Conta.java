@@ -1,27 +1,43 @@
 package alfa_agropecuaria.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public abstract class Conta {
 	//Atributos da Classe
 	private int numero;
-	private int agencia;
 	private int tipo;
 	private String titular;
-	private float saldo;
 	
-	//Método Construtor
-	//Clicamos em Source, depois em Generate Constructor Using Filds, depois selecionando todas nossas variáveis.
-	//Recebe os parametros e armazena nos atributos do objeto, ou seja, usamos ele para construir os objetos.
-	public Conta(int numero, int agencia, int tipo, String titular, float saldo) {
+	public Conta(int numero, int tipo, String titular) {
+		super();
 		this.numero = numero;
-		this.agencia = agencia;
 		this.tipo = tipo;
 		this.titular = titular;
-		this.saldo = saldo;
 	}
+
+	/*
+	Conta
+	Cliente
+	Fornecedor
 	
-	//Métodos Get e Set
-	//Clicamos em Source, Generate Getters and Setters e selecionamos tudo.
-	//Os atributos são privados, ou seja, só podemos usá-los dentro dessa classe. Para poder usar eles fora, usamos o Get (Pega o valor) e Set (Altera o valor)
+	cliente (inserir produtos na lista de compras)
+	(Remover produto da lista de compras)
+	(Procurar pelo nome do produto)
+	
+	cliente:
+		numero da conta
+		titular
+		cpf
+		lista de produtos
+		total de compra
+		
+	fornecedor:
+		numero da conta
+		titular
+		cnpj
+		lista de produtos
+	*/	
 	
 	public int getNumero() {
 		return numero;
@@ -29,14 +45,6 @@ public abstract class Conta {
 
 	public void setNumero(int numero) {
 		this.numero = numero;
-	}
-
-	public int getAgencia() {
-		return agencia;
-	}
-
-	public void setAgencia(int agencia) {
-		this.agencia = agencia;
 	}
 
 	public int getTipo() {
@@ -55,14 +63,8 @@ public abstract class Conta {
 		this.titular = titular;
 	}
 
-	public float getSaldo() {
-		return saldo;
-	}
-
-	public void setSaldo(float saldo) {
-		this.saldo = saldo;
-	}
 	
+	/*
 	public boolean sacar (float valor) {//Boolean porque o saque pode dar certo ou não (True ou False)
 		if(this.saldo < valor) {
 		System.out.println("\nSaldo Insuficiente!");	
@@ -77,16 +79,14 @@ public abstract class Conta {
 	public void depositar (float valor) {
 		this.saldo = this.saldo + valor;
 	}
-	
+	*/
 	public void visualizar() {
-		//Vamos fazer o método interpretar o que significa o int tipo de conta
-		//e retornar de forma mais clara
-		
+			
 		String tipo = "";
 		
 		switch (this.tipo) {
-		case 1 -> tipo = "Conta Corrente"; //Outro tipo de Switch Case (é um Switch Case Lambda, é mais sintético)
-		case 2 -> tipo = "Conta Poupança";
+		case 1 -> tipo = "Conta Cliente";
+		case 2 -> tipo = "Conta Fornecedor";
 		default -> tipo = "Desconhecido";
 		}
 		
@@ -94,11 +94,9 @@ public abstract class Conta {
 		System.out.println("Dados da Conta");
 		System.out.println("****************************");
 		System.out.printf("Numero da conta: %d%n", this.numero);
-		System.out.printf("Numero da agencia: %d%n", this.agencia);
 		System.out.printf("Tipo da conta: %s%n", tipo); 
 		System.out.printf("Titular da conta: %s%n", this.titular);
-		System.out.printf("Saldo da conta: %.2f%n", this.saldo);
-	}
+		}
 		
 
 }
