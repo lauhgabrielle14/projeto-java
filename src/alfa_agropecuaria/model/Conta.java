@@ -64,22 +64,6 @@ public abstract class Conta {
 	}
 
 	
-	/*
-	public boolean sacar (float valor) {//Boolean porque o saque pode dar certo ou não (True ou False)
-		if(this.saldo < valor) {
-		System.out.println("\nSaldo Insuficiente!");	
-		return false; //A operação não deu certo
-		}
-		
-		this.saldo = this.saldo - valor;
-		
-		return true;
-	}
-	
-	public void depositar (float valor) {
-		this.saldo = this.saldo + valor;
-	}
-	*/
 	public void visualizar() {
 			
 		String tipo = "";

@@ -54,20 +54,6 @@ public class ContaCliente extends Conta {
 		this.totalDaCompra = totalDaCompra;
 	}
 
-	/*
-	@Override
-	//Copiamos a estrutura do método sacar e mudamos as variaveis "this." para "this.get ou this.set" porque a classe ContaCorrente não possuí estes atributos, estamos extendendo
-	public boolean sacar (float valor) {//Boolean porque o saque pode dar certo ou não (True ou False)
-		if(this.getSaldo() + this.getLimite() < valor) {
-		System.out.println("\nSaldo Insuficiente!");	
-		return false; //A operação não deu certo
-		}
-		
-		this.setSaldo(this.getSaldo() - valor);//Aqui usamos set para alterar o saldo
-		
-		return true;
-	}
-	*/
 	
 	
 	@Override 

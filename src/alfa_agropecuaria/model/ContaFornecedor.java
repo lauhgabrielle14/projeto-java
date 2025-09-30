@@ -46,21 +46,6 @@ public class ContaFornecedor extends Conta {
 		this.catalogo = catalogo;
 	}
 
-
-/*
-	@Override
-	public boolean sacar (float valor) {
-		if(this.getSaldo() + this.getLimite() < valor) {
-		System.out.println("\nSaldo Insuficiente!");	
-		return false;
-		}
-		
-		this.setSaldo(this.getSaldo() - valor);
-		
-		return true;
-	}
-	*/
-	
 	
 	@Override
 	public void visualizar () {
