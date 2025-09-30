@@ -4,13 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ContaFornecedor extends Conta {
-	private String cnpj; 
+	private String cnpj;
 	// Formato comum: xx.xxx.xxx/xxxx-xx
 	List<String> catalogo = new ArrayList<>();
 	List<Float> precos = new ArrayList<>();
-	
-	
-		
+
 	public ContaFornecedor(int numero, int tipo, String titular, String cnpj) {
 		super(numero, tipo, titular);
 		this.cnpj = cnpj;
@@ -18,7 +16,6 @@ public class ContaFornecedor extends Conta {
 		this.precos = new ArrayList<>();
 	}
 
-		
 	public String getCnpj() {
 		return cnpj;
 	}
@@ -26,8 +23,6 @@ public class ContaFornecedor extends Conta {
 	public void setCnpj(String cnpj) {
 		this.cnpj = cnpj;
 	}
-
-
 
 	public List<Float> getPrecos() {
 		return precos;
@@ -37,7 +32,6 @@ public class ContaFornecedor extends Conta {
 		this.precos = precos;
 	}
 
-
 	public List<String> getCatalogo() {
 		return catalogo;
 	}
@@ -46,11 +40,11 @@ public class ContaFornecedor extends Conta {
 		this.catalogo = catalogo;
 	}
 
-	
 	@Override
-	public void visualizar () {
+	public void visualizar() {
 		super.visualizar();
 		System.out.printf("CNPJ do Fornecedor: R$ %s%n", this.cnpj);
-		System.out.printf("Catálogo do Fornecedor: R$ %s%n", this.catalogo);
+		System.out.printf("Catálogo do Fornecedor: %s%n", this.catalogo);
+		System.out.printf("Preços dos itens: %s%n", this.precos);
 	}
 }

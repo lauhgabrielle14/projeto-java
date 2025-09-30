@@ -12,9 +12,9 @@ public interface ContaRepository {
 	public void atualizar (Conta conta);
 	public void procutarPorNumero (int numero);
 	public void deletar (int numero);
-	public void listarPorTitular (String titular); 
-	public void inserirNaListaDeCompras(int numero, int tipo);
-	public void inserirNoCatalogo(int numero, int tipo);
+	public void inserirNaListaDeCompras(int numero, String produto, float preco);
+	public void inserirNoCatalogo(int numero, String produto, Float preco);
 	public void listarTodosProdutos();
+	
 
 }

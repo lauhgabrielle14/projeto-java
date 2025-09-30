@@ -4,11 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class Conta {
-	//Atributos da Classe
+	// Atributos da Classe
 	private int numero;
 	private int tipo;
 	private String titular;
-	
+
 	public Conta(int numero, int tipo, String titular) {
 		super();
 		this.numero = numero;
@@ -17,28 +17,16 @@ public abstract class Conta {
 	}
 
 	/*
-	Conta
-	Cliente
-	Fornecedor
-	
-	cliente (inserir produtos na lista de compras)
-	(Remover produto da lista de compras)
-	(Procurar pelo nome do produto)
-	
-	cliente:
-		numero da conta
-		titular
-		cpf
-		lista de produtos
-		total de compra
-		
-	fornecedor:
-		numero da conta
-		titular
-		cnpj
-		lista de produtos
-	*/	
-	
+	 * Conta Cliente Fornecedor
+	 * 
+	 * cliente (inserir produtos na lista de compras) (Remover produto da lista de
+	 * compras) (Procurar pelo nome do produto)
+	 * 
+	 * cliente: numero da conta titular cpf lista de produtos total de compra
+	 * 
+	 * fornecedor: numero da conta titular cnpj lista de produtos
+	 */
+
 	public int getNumero() {
 		return numero;
 	}
@@ -63,24 +51,22 @@ public abstract class Conta {
 		this.titular = titular;
 	}
 
-	
 	public void visualizar() {
-			
+
 		String tipo = "";
-		
+
 		switch (this.tipo) {
 		case 1 -> tipo = "Conta Cliente";
 		case 2 -> tipo = "Conta Fornecedor";
 		default -> tipo = "Desconhecido";
 		}
-		
+
 		System.out.println("\n****************************");
 		System.out.println("Dados da Conta");
 		System.out.println("****************************");
 		System.out.printf("Numero da conta: %d%n", this.numero);
-		System.out.printf("Tipo da conta: %s%n", tipo); 
+		System.out.printf("Tipo da conta: %s%n", tipo);
 		System.out.printf("Titular da conta: %s%n", this.titular);
-		}
-		
+	}
 
 }
